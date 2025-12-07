@@ -1,0 +1,121 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #222; /* ночная тема */
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.main-img {
+    width: 280px;
+    max-width: 90%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.rainbow-text {
+    padding: 10px 20px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #f8f8f8;
+    display: inline-block;
+    margin-bottom: 20px;
+    background: linear-gradient(270deg, #ff7f50, #ffd700, #87cefa, #32cd32, #ff69b4);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: calm-rainbow 10s ease infinite;
+    transition: border-color 0.5s, -webkit-text-fill-color 0.5s;
+}
+
+@keyframes calm-rainbow {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.buttons-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.music-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    background-color: #555;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+    background: linear-gradient(270deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+    background-size: 2000% 2000%;
+    animation: rainbow 15s ease infinite;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+@keyframes rainbow {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.theme-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #fff;
+    color: #222;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+/* Светлая тема */
+body.light-theme {
+    background-color: #f0f0f0;
+    color: #222;
+}
+
+body.light-theme .rainbow-text {
+    -webkit-text-fill-color: #222;
+    border-color: #222;
+}
+
+body.light-theme .music-btn {
+    background-color: #aaa;
+    color: #222;
+}
+
+body.light-theme .theme-btn {
+    background-color: #222;
+    color: #fff;
+}
